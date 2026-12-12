@@ -70,19 +70,22 @@ await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google
 </div>
 </body></html>`);
 const topics = new Map(Object.entries(c.notebookTopics).map(([id, title]) => [id, {title, items: []}]));
-for (const {topic, title, url, slug, subtitle} of [...c.notebooks, ...c.readingSeries]) {
+for (const {topic, title, url} of c.notebooks) {
   if (!topics.has(topic)) throw new Error('Unknown notebook topic for ' + title);
-  if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid reading series slug');
-  const href = slug ? slug + '/' : url;
-  if (!href || !safe(href)) throw new Error('Invalid notebook link for ' + title);
-  const description = subtitle ? `<p class="notebook-subtitle">${e(subtitle)}</p>` : '';
-  topics.get(topic).items.push(`<li><a href="${e(href)}">${e(title)}</a>${description}</li>`);
+  if (!url || !safe(url)) throw new Error('Invalid notebook link for ' + title);
+  topics.get(topic).items.push(`<li><a href="${e(url)}">${e(title)}</a></li>`);
 }
 const topicCatalog = [...topics].map(([id, {title, items}]) => `
       <section class="notebook-group" aria-labelledby="${e(id)}-title">
         <h2 id="${e(id)}-title">${e(title)}</h2>
-        <ul class="notebook-list">${items.join('\n          ')}</ul>
+        ${items.length ? `<ul class="notebook-list">${items.join('\n          ')}</ul>` : '<p class="notebook-subtitle">No notes yet.</p>'}
       </section>`).join('');
+
+const seriesCatalog = c.readingSeries.map(({slug, title, subtitle}) => {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid reading series slug');
+  const description = subtitle ? `<p class="notebook-subtitle">${e(subtitle)}</p>` : '';
+  return `<li><a href="${e(slug)}/">${e(title)}</a>${description}</li>`;
+}).join('\n          ');
 
 await writeFile('dist/notebook/index.html', `${head('Notebook — ' + c.name, '../style.css')}
 <body>
@@ -91,6 +94,10 @@ await writeFile('dist/notebook/index.html', `${head('Notebook — ' + c.name, '.
     <header class="book-header"><a href="../">Homepage</a></header>
     <main class="book-main" id="book">
       <div class="book-intro"><h1>Notebook</h1></div>${topicCatalog}
+      <section class="notebook-group" aria-labelledby="series-title">
+        <h2 id="series-title">Reading Series</h2>
+        <ul class="notebook-list">${seriesCatalog}</ul>
+      </section>
     </main>
   </div>
 </body></html>`);
