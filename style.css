@@ -111,7 +111,6 @@ h3 a { color: inherit; }
 .book-main { padding-bottom: 48px; }
 .book-intro { padding-top: 32px; }
 .book-intro h1 { font: 36px/1.2 Georgia, serif; letter-spacing: -.5px; margin: 0 0 14px; }
-.book-intro .lead { font: 19px/1.5 Georgia, serif; }
 .notebook-list { list-style: none; padding: 0; margin: 0; font: 18px/1.45 Georgia, serif; }
 .notebook-list li + li { margin-top: 10px; }
 .notebook-subtitle { font: 15px/1.5 Arial, Helvetica, sans-serif; color: var(--muted); margin-top: 4px; }

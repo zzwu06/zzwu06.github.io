@@ -81,18 +81,26 @@
       "imageAlt": "Graph of Trace framework linking scientific agents, monitoring, structured traces, and the interface."
     }
   ],
+  "notebookTopics": {
+    "questions": "Questions I’ve Explored",
+    "latent-variable-models": "Latent Variable Models",
+    "dynamical-systems": "Dynamical Systems"
+  },
   "notebooks": [
     {
       "title": "Where does orientation selectivity come from?",
-      "url": "https://zzwu06.github.io/notebooks/"
+      "url": "https://zzwu06.github.io/notebooks/",
+      "topic": "questions"
     },
     {
       "title": "Why do neurons mix?",
-      "url": "https://zzwu06.github.io/notebooks/mixed-selectivity.html"
+      "url": "https://zzwu06.github.io/notebooks/mixed-selectivity.html",
+      "topic": "questions"
     },
     {
       "title": "Probabilistic PCA",
-      "url": "https://zzwu06.github.io/notebooks/probabilistic-pca.html"
+      "url": "https://zzwu06.github.io/notebooks/probabilistic-pca.html",
+      "topic": "latent-variable-models"
     }
   ],
   "readingSeries": [
@@ -106,7 +114,8 @@
           "number": 4,
           "title": "Dimensionality Reduction and Phase Plane Analysis"
         }
-      ]
+      ],
+      "topic": "dynamical-systems"
     }
   ],
   "contact": {
