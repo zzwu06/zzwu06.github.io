@@ -12,8 +12,52 @@ await writeFile('dist/research-book/index.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Notebook</title>
 <meta http-equiv="refresh" content="0; url=../notebook/"></head>
 <body><a href="../notebook/">Notebook</a></body></html>`);
-const portrait=c.photo&&safe(c.photo)?`<img class="portrait" src="${e(c.photo)}" alt="${e(c.name)}" width="270" height="280">`:`<div class="portrait portrait-empty" aria-hidden="true"></div>`;
-await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google-site-verification" content="4lVuXnudgCcTraSQdpFrQEYGQvPFJTneaw7AqiUvilU" />')}<body id="top"><a class="skip" href="#about">Skip to content</a><div class="page"><header class="profile">${portrait}<div><h1>${e(c.name)} ${c.nativeName ? `<span class="native"><span aria-hidden="true">; </span><span lang="zh">${e(c.nativeName)}</span></span>` : ''}</h1><nav class="navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="notebook/">Notebook</a><a href="#contact">Contact</a></nav></div></header><main><div class="about" id="about">${c.about.map(p=>`<p>${e(p)}</p>`).join('')}<div class="social">${links(c.links)}</div>${Object.values(c.links).every(x=>!x)?'<p class="social-note">Profile links will appear here when added.</p>':''}</div><section id="news"><h2>News</h2><ul class="news">${c.news.map(n=>`<li><span class="date">${e(n.date)}</span> · ${e(n.text)}${n.url&&safe(n.url)?` <a href="${e(n.url)}">Read more</a>`:""}</li>`).join('')}</ul></section><section id="research"><h2>Research</h2>${c.publications.map(p=>`<article class="research-paper"><figure><a href="${e(p.links.Paper)}" aria-label="Read ${e(p.title)}"><img src="${e(p.image)}" alt="${e(p.imageAlt)}" loading="lazy"></a></figure><div class="paper-copy"><h3>${e(p.title)}</h3><p class="authors">${e(p.authors).replaceAll(e(c.name),`<strong>${e(c.name)}</strong>`)}</p><p class="venue"><em>${e(p.venue)}</em></p><ul class="paper-summary"><li>${e(p.summary)}</li></ul><div class="paper-links"><a href="${e(p.links.Paper)}">[Paper]</a></div></div></article>`).join('')}</section><section id="research-book"><h2>Notebook</h2><p>I am often interested in a wide range of topics beyond my own research, and I enjoy reading books and sometimes learning mathematics and physics online. I find visualizations and interactive demonstrations especially helpful for understanding new ideas, so I use this notebook to support my own learning. Additionally, when I first started learning computational neuroscience, I often felt confused about how mathematics and models could help address neuroscience questions. I therefore hope to share my notebooks with the community, especially with students who are just starting out, so we can learn together.</p><p>Suggestions are always welcome!</p><a href="notebook/">Explore the Notebook</a></section><section id="contact"><h2>Contact</h2><div class="contact-emails">${[c.contact.email,c.contact.personalEmail].filter(Boolean).map(email=>`<p><a href="mailto:${e(email)}">${e(email)}</a></p>`).join('')}</div></section></main>${footer}</div></body></html>`);
+const portrait=c.photo&&safe(c.photo)?`<img class="portrait" src="${e(c.photo)}" alt="${e(c.name)}" width="935" height="924">`:`<div class="portrait portrait-empty" aria-hidden="true"></div>`;
+const newsList = entries => `<ul class="news">${entries.map(n=>`
+  <li><span class="date">${e(n.date)}</span><span>${e(n.text)}${n.url&&safe(n.url)?` <a href="${e(n.url)}" aria-label="Read more about ${e(n.text)}">Read more</a>`:""}</span></li>`).join('')}
+</ul>`;
+await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google-site-verification" content="4lVuXnudgCcTraSQdpFrQEYGQvPFJTneaw7AqiUvilU" />')}
+<body id="top">
+<a class="skip" href="#about">Skip to content</a>
+<div class="page">
+  <nav class="navigation" aria-label="Main navigation">
+    <a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="notebook/">Notebook</a><a href="#contact">Contact</a>
+  </nav>
+  <main>
+    <header class="profile" id="about">
+      <h1>${e(c.name)}${c.nativeName ? ` <span class="native" lang="zh">${e(c.nativeName)}</span>` : ''}</h1>
+      ${portrait}
+      <div class="about">${c.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
+      <div class="social">${links(c.links)}</div>
+    </header>
+    <section id="news">
+      <h2>News</h2>
+      ${newsList(c.news.slice(0,3))}
+      ${c.news.length > 3 ? `<details><summary>Earlier news</summary>${newsList(c.news.slice(3))}</details>` : ''}
+    </section>
+    <section id="research"><h2>Research</h2>
+      ${c.publications.map(p=>`
+      <article class="research-paper">
+        <figure><a href="${e(p.links.Paper)}" aria-label="Read ${e(p.title)}"><img src="${e(p.image)}" alt="${e(p.imageAlt)}" loading="lazy"></a></figure>
+        <div class="paper-copy">
+          <h3><a href="${e(p.links.Paper)}">${e(p.title)}</a></h3>
+          <p class="authors">${e(p.authors).replaceAll(e(c.name),`<strong>${e(c.name)}</strong>`)}</p>
+          <p class="venue"><em>${e(p.venue)}</em> <a href="${e(p.links.Paper)}">[Paper]</a></p>
+          <p class="paper-summary">${e(p.summary)}</p>
+        </div>
+      </article>`).join('')}
+    </section>
+    <section id="research-book"><h2>Notebook</h2><p>I am often interested in a wide range of topics beyond my own research, and I enjoy reading books and sometimes learning mathematics and physics online. I find visualizations and interactive demonstrations especially helpful for understanding new ideas, so I use this notebook to support my own learning. Additionally, when I first started learning computational neuroscience, I often felt confused about how mathematics and models could help address neuroscience questions. I therefore hope to share my notebooks with the community, especially with students who are just starting out, so we can learn together.</p><p>Suggestions are always welcome!</p>
+      <ul class="notes">${c.notebooks.map(n=>`<li><a href="${e(n.url)}">${e(n.title)}</a></li>`).join('')}</ul>
+      <a href="notebook/">Explore all notebooks and reading series &rarr;</a>
+    </section>
+    <section id="contact"><h2>Contact</h2>
+      <div class="contact-emails">${[c.contact.email,c.contact.personalEmail].filter(Boolean).map(email=>`<a href="mailto:${e(email)}">${e(email)}</a>`).join('')}</div>
+    </section>
+  </main>
+  ${footer}
+</div>
+</body></html>`);
 const notebookCatalog = c.notebooks.map(({ title, url }) =>
   `<li><a href="${e(url)}">${e(title)}</a></li>`
 ).join('\n');

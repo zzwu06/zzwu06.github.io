@@ -86,6 +86,10 @@
     {
       "title": "Why do neurons mix?",
       "url": "https://zzwu06.github.io/notebooks/mixed-selectivity.html"
+    },
+    {
+      "title": "Probabilistic PCA",
+      "url": "https://zzwu06.github.io/notebooks/probabilistic-pca.html"
     }
   ],
   "readingSeries": [
