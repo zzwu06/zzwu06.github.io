@@ -121,7 +121,13 @@ for (const { slug, title, chapters } of c.readingSeries) {
   </div>
 </body></html>`);
   for (const chapter of chapters) {
-    await cp('notes/' + slug + '/' + chapter.slug, directory + '/' + chapter.slug, {recursive: true});
+    const chapterDir = directory + '/' + chapter.slug;
+    await cp('notes/' + slug + '/' + chapter.slug, chapterDir, {recursive: true});
+    // Chapter HTML is copied directly, so it bypasses the shared head template.
+    const file = chapterDir + '/index.html';
+    const html = await readFile(file, 'utf8');
+    const updated = html.replaceAll('href="../../../style.css"', `href="../../../style.css?v=${styleVersion}"`);
+    await writeFile(file, updated);
   }
 }
 
