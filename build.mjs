@@ -14,22 +14,22 @@ await writeFile('dist/research-book/index.html', `<!doctype html>
 <body><a href="../notebook/">Notebook</a></body></html>`);
 const portrait=c.photo&&safe(c.photo)?`<img class="portrait" src="${e(c.photo)}" alt="${e(c.name)}" width="935" height="924">`:`<div class="portrait portrait-empty" aria-hidden="true"></div>`;
 const newsList = entries => `<ul class="news">${entries.map(n=>`
-  <li><span class="date">${e(n.date)}</span><span>${e(n.text)}${n.url&&safe(n.url)?` <a href="${e(n.url)}" aria-label="Read more about ${e(n.text)}">Read more</a>`:""}</span></li>`).join('')}
+  <li>${e(n.text)}${n.url&&safe(n.url)?` <a href="${e(n.url)}" aria-label="Read more about ${e(n.text)}">Read more</a>`:""} <span class="date">(${e(n.date)})</span></li>`).join('')}
 </ul>`;
 await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google-site-verification" content="4lVuXnudgCcTraSQdpFrQEYGQvPFJTneaw7AqiUvilU" />')}
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <div class="page">
-  <nav class="navigation" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="notebook/">Notebook</a><a href="#contact">Contact</a>
-  </nav>
-  <main>
-    <header class="profile" id="about">
-      <h1>${e(c.name)}${c.nativeName ? ` <span class="native" lang="zh">${e(c.nativeName)}</span>` : ''}</h1>
-      ${portrait}
-      <div class="about">${c.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
-      <div class="social">${links(c.links)}</div>
-    </header>
+  <header class="profile">
+    ${portrait}
+    <h1>${e(c.name)}${c.nativeName ? ` <span class="native" lang="zh">${e(c.nativeName)}</span>` : ''}</h1>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="notebook/">Notebook</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="about">
+    <div class="about">${c.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
+    <div class="social">${links(c.links)}</div>
     <section id="news">
       <h2>News</h2>
       ${newsList(c.news.slice(0,3))}
