@@ -3,7 +3,6 @@
   --ink: #111;
   --muted: #586673;
   --link: #156dae;
-  --rule: #d9e0e5;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 20px; }
@@ -26,7 +25,6 @@ a:hover, summary:hover { text-decoration: underline; }
   gap: 6px 22px;
 }
 .book-header {
-  border-bottom: 1px solid var(--rule);
   padding: 22px 0 12px;
   font-size: 15px;
 }
@@ -54,14 +52,38 @@ p + p { margin-top: 14px; }
 .social { justify-content: center; margin: 15px 0 0; color: var(--link); gap: 5px 18px; }
 .social::before { content: '['; margin-right: -12px; }
 .social::after { content: ']'; margin-left: -12px; }
-section { margin-top: 32px; }
-h2 { font-size: 23px; letter-spacing: -.3px; line-height: 1.3; margin: 0 0 15px; }
-.news { padding-left: 19px; margin: 0; }
-.news li + li { margin-top: 7px; }
-.news li::marker { font-size: .78em; }
-.date { color: var(--muted); font-size: .92em; }
-summary { font-size: 14px; cursor: pointer; width: fit-content; margin: 9px 0 0; }
-details[open] summary { margin-bottom: 10px; }
+section { margin-top: 36px; }
+h2 { font-size: 23px; letter-spacing: -.3px; line-height: 1.3; margin: 0 0 16px; }
+.news {
+  list-style: disc outside;
+  margin: 0;
+  padding-inline-start: 1.12em;
+  line-height: 1.46;
+}
+.news li { padding-inline-start: .08em; text-wrap: pretty; }
+.news li + li { margin-top: .42em; }
+.news li::marker { font-size: .76em; }
+.news .date { color: #434b52; font-size: .95em; white-space: nowrap; }
+#news summary {
+  width: fit-content;
+  margin: 10px 0 0 1.35em;
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+#news summary::-webkit-details-marker { display: none; }
+#news summary::after {
+  content: '';
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin: 0 0 .2em .6em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+#news details[open] summary { margin-bottom: 10px; }
+#news details[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
 .research-paper {
   display: grid;
   grid-template-columns: 28% minmax(0, 1fr);

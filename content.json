@@ -15,32 +15,35 @@
     {
       "date": "2026",
       "text": "Our preprint on learning continuous updating of neural population activity from sparse time samples is available on bioRxiv.",
-      "url": "https://doi.org/10.64898/2026.09.28.754781"
+      "url": "https://doi.org/10.64898/2026.09.28.754781",
+      "linkText": "bioRxiv"
     },
     {
-      "date": "June–September 2026",
+      "date": "2026 Jun–Sep",
       "text": "I worked with Ning Qian at Columbia University's Center for Theoretical Neuroscience as a summer research intern."
     },
     {
-      "date": "August 2026",
+      "date": "2026 Aug",
       "text": "I attended the Cognitive Computational Neuroscience Conference. My unofficial role was full-time audience member, with no poster or talk of my own."
     },
     {
-      "date": "July 2026",
+      "date": "2026 Jul",
       "text": "BrainPilot is available on arXiv.",
-      "url": "https://arxiv.org/abs/2607.15079"
+      "url": "https://arxiv.org/abs/2607.15079",
+      "linkText": "BrainPilot"
     },
     {
-      "date": "July 2026",
+      "date": "2026 Jul",
       "text": "Graph of Trace is available in the ACL System Demonstrations proceedings.",
-      "url": "https://aclanthology.org/2026.acl-demo.29/"
+      "url": "https://aclanthology.org/2026.acl-demo.29/",
+      "linkText": "Graph of Trace"
     },
     {
-      "date": "August 2025",
+      "date": "2025 Aug",
       "text": "I joined a student-organized academic visit to the UK, visiting the University of Cambridge, the University of Oxford, and the John Innes Centre."
     },
     {
-      "date": "August 2023",
+      "date": "2023 Aug",
       "text": "I began my undergraduate studies in Biological Science at Tsinghua University."
     }
   ],

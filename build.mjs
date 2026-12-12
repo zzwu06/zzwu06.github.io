@@ -1,10 +1,12 @@
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,copyFile,cp} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 const c=JSON.parse(await readFile('content.json','utf8'));
 const e=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const safe=u=>/^(https?:|mailto:)/i.test(u)||/^(?!\/\/)[\w./-]+$/.test(u);
 const links=o=>Object.entries(o).filter(([,url])=>url&&safe(url)).map(([label,url])=>url&&safe(url)?`<a href="${e(url)}">${e(label)}</a>`:`<span class="unconfigured">${e(label)}</span>`).join('');
-const head=(title,css='style.css',extraHead='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${e(c.name)} — research, publications, and an interactive notebook.">${extraHead}<title>${e(title)}</title><link rel="stylesheet" href="${css}"></head>`;
+const styleVersion = createHash('sha256').update(await readFile('style.css')).digest('hex').slice(0,12);
+const head=(title,css='style.css',extraHead='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${e(c.name)} — research, publications, and an interactive notebook.">${extraHead}<title>${e(title)}</title><link rel="stylesheet" href="${css}?v=${styleVersion}"></head>`;
 const footer=`<footer class="foot"><p>${e(c.name)}</p><a href="#top">Back to top</a></footer>`;
 await mkdir('dist/research-book',{recursive:true});
 await mkdir('dist/notebook',{recursive:true});
@@ -13,9 +15,18 @@ await writeFile('dist/research-book/index.html', `<!doctype html>
 <meta http-equiv="refresh" content="0; url=../notebook/"></head>
 <body><a href="../notebook/">Notebook</a></body></html>`);
 const portrait=c.photo&&safe(c.photo)?`<img class="portrait" src="${e(c.photo)}" alt="${e(c.name)}" width="935" height="924">`:`<div class="portrait portrait-empty" aria-hidden="true"></div>`;
-const newsList = entries => `<ul class="news">${entries.map(n=>`
-  <li>${e(n.text)}${n.url&&safe(n.url)?` <a href="${e(n.url)}" aria-label="Read more about ${e(n.text)}">Read more</a>`:""} <span class="date">(${e(n.date)})</span></li>`).join('')}
-</ul>`;
+function newsItem({text, date, url, linkText}) {
+  let body = e(text);
+  if (linkText && text.includes(linkText) && url && safe(url)) {
+    const i = text.indexOf(linkText);
+    body = e(text.slice(0, i)) + `<a href="${e(url)}">${e(linkText)}</a>` + e(text.slice(i + linkText.length));
+  } else if (url && safe(url)) {
+    body += ` <a href="${e(url)}">Read more</a>`;
+  }
+  return `<li>${body} <span class="date">(${e(date)})</span></li>`;
+}
+const newsList = entries => `<ul class="news">${entries.map(newsItem).join('\n')}</ul>`;
+const recentNewsCount = 4;
 await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google-site-verification" content="4lVuXnudgCcTraSQdpFrQEYGQvPFJTneaw7AqiUvilU" />')}
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -32,8 +43,8 @@ await writeFile('dist/index.html',`${head(c.name,'style.css','<meta name="google
     <div class="social">${links(c.links)}</div>
     <section id="news">
       <h2>News</h2>
-      ${newsList(c.news.slice(0,3))}
-      ${c.news.length > 3 ? `<details><summary>Earlier news</summary>${newsList(c.news.slice(3))}</details>` : ''}
+      ${newsList(c.news.slice(0, recentNewsCount))}
+      ${c.news.length > recentNewsCount ? `<details><summary>Earlier news</summary>${newsList(c.news.slice(recentNewsCount))}</details>` : ''}
     </section>
     <section id="research"><h2>Research</h2>
       ${c.publications.map(p=>`
